@@ -492,21 +492,21 @@ export default function App() {
   // --- LOGIC REPORTING ---
   const getMonthlyIncome = (monthIndex, year) => {
     return payments.filter(p => {
-      const d = new Date(p.date);
+      const d = new Date(p.date + "T00:00:00");
       return d.getMonth() === monthIndex && d.getFullYear() === year;
     }).reduce((acc, curr) => acc + curr.amount, 0);
   };
 
   const getMonthlyExpense = (monthIndex, year) => {
     return expenses.filter(e => {
-        const d = new Date(e.date);
+       const d = new Date(e.date + "T00:00:00");
         return d.getMonth() === monthIndex && d.getFullYear() === year;
     }).reduce((acc, curr) => acc + curr.amount, 0);
   };
 
   const getExpensesForView = () => {
       return expenses.filter(e => {
-          const d = new Date(e.date);
+          const d = new Date(e.date + "T00:00:00");
           return d.getMonth() === expenseMonth && d.getFullYear() === expenseYear;
       });
   };
@@ -514,7 +514,7 @@ export default function App() {
   const getFilteredPayments = () => {
     if (selectedMonthIndex === null) return [];
     return payments.filter(p => {
-      const d = new Date(p.date);
+      const d = new Date(p.date + "T00:00:00");
       return d.getMonth() === selectedMonthIndex && d.getFullYear() === selectedYear;
     });
   };
