@@ -489,6 +489,18 @@ export default function App() {
       }
   };
 
+  // --- FUNGSI HAPUS TRANSAKSI PEMBAYARAN ---
+  const deletePaymentRecord = async (docId) => {
+    if (window.confirm("Hapus catatan pembayaran ini dari laporan?")) {
+      try {
+        await deleteDoc(doc(db, "payments", docId));
+        showToast("Data pembayaran berhasil dihapus.");
+      } catch (e) {
+        showToast("Gagal menghapus", "error");
+      }
+    }
+  };
+
   // --- LOGIC REPORTING ---
   const getMonthlyIncome = (monthIndex, year) => {
     return payments.filter(p => {
@@ -900,18 +912,38 @@ if (!isAppLoggedIn) {
                                                     <h3 className="font-bold text-slate-800 mb-2 flex items-center gap-2 border-b pb-2"><TrendingUp size={18} className="text-green-600"/> Rincian Pemasukan</h3>
                                                     <div className="overflow-x-auto">
                                                         <table className="w-full text-[10px] text-left">
-                                                            <thead className="bg-slate-100 text-slate-600 font-bold uppercase"><tr><th className="px-2 py-1.5">Tanggal</th><th className="px-2 py-1.5">Sumber</th><th className="px-2 py-1.5 text-right">Jumlah</th></tr></thead>
+                                                            <thead className="bg-slate-100 text-slate-600 font-bold uppercase">
+                                                              <tr>
+                                                                <th className="px-2 py-1.5">Tanggal</th>
+                                                                <th className="px-2 py-1.5">Sumber</th>
+                                                                <th className="px-2 py-1.5 text-right">Jumlah</th>
+                                                                <th className="px-2 py-1.5 text-center">Aksi</th>
+                                                              </tr>
+                                                              </thead>
                                                             <tbody className="divide-y divide-slate-100">
                                                                 {getFilteredPayments().length > 0 ? (getFilteredPayments().map((pay) => (
-                                                                    <tr key={pay.id}>
+                                                                   <tr key={pay.id}>
                                                                         <td className="px-2 py-1">{formatDateIndo(pay.date)}</td>
                                                                         <td className="px-2 py-1">{pay.roomId} - {pay.residentName}</td>
+                                                                      
                                                                         <td className="px-2 py-1 text-right font-bold">
-                                                                            {pay.amount === 0 ? (
-                                                                                <span className="text-red-500 italic text-[9px] uppercase font-bold">Penghuni Check Out</span>
-                                                                            ) : (
-                                                                                formatIDR(pay.amount)
-                                                                            )}
+                                                                          {pay.amount === 0 ? (
+                                                                            <span className="text-red-500 italic text-[9px] uppercase font-bold">
+                                                                              Penghuni Check Out
+                                                                            </span>
+                                                                          ) : (
+                                                                            formatIDR(pay.amount)
+                                                                          )}
+                                                                        </td>
+                                                                      
+                                                                        {/* KOLOM AKSI */}
+                                                                        <td className="px-2 py-1 text-center">
+                                                                          <button 
+                                                                            onClick={() => deletePaymentRecord(pay.docId)}
+                                                                            className="text-red-500 font-bold hover:underline"
+                                                                          >
+                                                                            Hapus
+                                                                          </button>
                                                                         </td>
                                                                     </tr>
                                                                 ))) : (<tr><td colSpan={3} className="px-2 py-4 text-center text-slate-400 italic">Tidak ada pemasukan.</td></tr>)}
